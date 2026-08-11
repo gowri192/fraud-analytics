@@ -1,6 +1,5 @@
 import sqlite3
 import pandas as pd
-import numpy as np
 from sklearn.model_selection import train_test_split
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
@@ -59,6 +58,3 @@ for t in thresholds:
     precision = tp / (tp + fp) if (tp+fp) > 0 else 0
     recall = tp / (tp + fn) if (tp+fn) > 0 else 0
     print(f"Threshold {t}: Precision={precision:.3f}, Recall={recall:.3f}, Flagged={tp+fp}")
-
-sample = df.sample(5000, random_state=1)
-sample.to_csv("fraud_sample_for_excel.csv", index=False)

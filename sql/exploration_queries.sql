@@ -48,8 +48,8 @@ GROUP BY isFraud;
 
 
 -- 5. Top fraud accounts by transaction volume (window function)
--- Finding: every top account transacted exactly once, at the max simulated amount —
--- fraud here is single-shot account drain, not repeated abuse
+-- Finding: top fraudulent accounts in this PaySim dataset
+-- show one-time activity at the maximum simulated amount.
 SELECT
     nameOrig,
     COUNT(*) AS txn_count,
